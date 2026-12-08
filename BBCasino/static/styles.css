@@ -1,0 +1,238 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #0b100d;
+  color: #f2ead8;
+  font-family: Arial, sans-serif;
+}
+
+a { color: #e7c879; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 5%;
+  border-bottom: 1px solid #75613a;
+  background: #080b09;
+}
+
+.brand {
+  color: #efd38a;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav { display: flex; gap: 16px; }
+nav a { color: #f2ead8; text-decoration: none; }
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.menu {
+  flex-wrap: wrap;
+  margin: 0 auto 20px;
+}
+
+.header-actions,
+.language-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.balance,
+.label { color: #efd38a; }
+
+.page {
+  width: 90%;
+  max-width: 1100px;
+  min-height: 80vh;
+  margin: 40px auto;
+}
+
+.hero {
+  padding: 50px;
+  border: 1px solid #75613a;
+  background: linear-gradient(120deg, #173522, #101713);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero-main-image {
+  display: grid;
+  min-height: 260px;
+  place-items: center;
+  border: 1px solid #75613a;
+  background: #0b100d;
+  color: #efd38a;
+  font-size: 150px;
+}
+
+.hero h1 {
+  margin: 12px 0;
+  color: #efd38a;
+  font-family: Georgia, serif;
+  font-size: 42px;
+}
+
+.hero h2,
+.game h2 {
+  color: #efd38a;
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+.section { padding: 36px 0; }
+.section-heading { margin-bottom: 20px; }
+.section-note { color: #aaa99d; }
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 36px;
+}
+
+.about-layout h2,
+.section-heading h2 {
+  margin-top: 0;
+  color: #efd38a;
+  font-family: Georgia, serif;
+}
+
+.facts,
+.steps-list,
+.projects-list,
+.safety-list {
+  display: grid;
+  gap: 16px;
+}
+
+.facts,
+.steps-list,
+.safety-list { grid-template-columns: repeat(3, 1fr); }
+.projects-list { grid-template-columns: repeat(2, 1fr); }
+
+.fact,
+.step,
+.project,
+.safety-card {
+  padding: 20px;
+  border: 1px solid #443b29;
+  background: #141b16;
+}
+
+.fact-value,
+.step-number,
+.project-symbol { color: #efd38a; }
+.fact-value { display: block; margin-bottom: 8px; font-size: 24px; }
+.step-number { font-size: 22px; }
+.project-symbol { font-size: 32px; }
+
+.info,
+.game,
+.auth,
+.stats {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid #443b29;
+  background: #141b16;
+}
+
+.games,
+.stats { display: grid; gap: 20px; }
+.games { grid-template-columns: repeat(2, 1fr); }
+.stats { grid-template-columns: repeat(3, 1fr); }
+
+.auth {
+  max-width: 520px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+form label { display: block; margin: 14px 0; }
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+  padding: 10px;
+  border: 1px solid #75613a;
+  background: #0b100d;
+  color: #f2ead8;
+}
+
+.auth input,
+input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+
+input[type="radio"] { margin-right: 5px; }
+
+.button {
+  display: inline-block;
+  padding: 11px 18px;
+  border: 1px solid #d7b76b;
+  border-radius: 4px;
+  background: #d7b76b;
+  color: #17140e;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-dark { background: transparent; color: #efd38a; }
+.message { padding: 12px; border: 1px solid #75613a; }
+.success { color: #a8cf8c; }
+.error { color: #e58b7d; }
+.heading { margin-bottom: 24px; }
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #443b29;
+  background: #141b16;
+}
+
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 14px; border-bottom: 1px solid #443b29; }
+th { color: #efd38a; }
+.table-detail { display: block; margin-top: 6px; color: #aaa99d; }
+
+.footer {
+  padding: 22px;
+  border-top: 1px solid #75613a;
+  color: #aaa99d;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .topbar,
+  .header-actions { flex-wrap: wrap; }
+  nav { order: 1; width: 100%; }
+  .page { width: 94%; margin: 20px auto; }
+  .hero { padding: 28px; }
+  .hero h1 { font-size: 32px; }
+  .hero-layout,
+  .about-layout,
+  .facts,
+  .steps-list,
+  .projects-list,
+  .safety-list { grid-template-columns: 1fr; }
+  .hero-main-image { min-height: 140px; font-size: 90px; }
+  .games,
+  .stats { grid-template-columns: 1fr; }
+}

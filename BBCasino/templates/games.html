@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <p class="label">{{ greeting }}, {{ g.user.username }}</p>
+    <h1>{{ games_title }}</h1>
+    <h2>{{ balance }}: {{ g.user.balance }} ₸</h2>
+    <form action="{{ url_for('refill') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button button-dark" type="submit">{{ refill }}</button>
+    </form>
+  </section>
+
+  <section class="games">
+    <article class="game">
+      <p class="label">♠ {{ rules }}</p>
+      <h2>{{ slots }}</h2>
+      <p>{{ slots_description }}</p>
+      <p>{{ slots_rules }}</p>
+      <form action="{{ url_for('play_game', game_code='slots') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>{{ wager }}
+          <input name="stake" type="number" min="1" max="1000000" value="100" required>
+        </label>
+        <button class="button" type="submit">{{ spin }}</button>
+      </form>
+    </article>
+
+    <article class="game">
+      <p class="label">⚄ {{ rules }}</p>
+      <h2>{{ dice }}</h2>
+      <p>{{ dice_description }}</p>
+      <p>{{ dice_rules }}</p>
+      <form action="{{ url_for('play_game', game_code='dice') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>{{ wager }}
+          <input name="stake" type="number" min="1" max="1000000" value="100" required>
+        </label>
+        <label><input type="radio" name="choice" value="low" required>{{ roll_low }}</label>
+        <label><input type="radio" name="choice" value="high">{{ roll_high }}</label>
+        <button class="button" type="submit">{{ play }}</button>
+      </form>
+    </article>
+  </section>
+
+  <section class="info">
+    <h2>{{ disclaimer_title }}</h2>
+    <p>{{ disclaimer }}</p>
+  </section>
+{% endblock %}
